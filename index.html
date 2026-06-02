@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vishal Neswankar — UI/UX Designer & Frontend Developer</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="css/style.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Lottie-web (scroll-driven, no WASM) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+
+  <!-- GSAP 3 + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Motion One (Web Animations API wrapper) -->
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+  <script>
+    /* expose Motion One helpers globally so scroll-animations.js can find them */
+    window.addEventListener('DOMContentLoaded', function () {
+      if (window.Motion) {
+        window.Motion = window.Motion;
+      }
+    });
+  </script>
+</head>
+
+<body>
+
+  <!-- PAGE LOADER -->
+  <div id="loader">
+    <div id="ld-scanline"></div>
+    <div class="ld-brand-mark">VN<span>.</span></div>
+    <div class="ld-window">
+      <div class="ld-titlebar">
+        <div class="ld-traffic">
+          <div class="ld-trafdot" style="background:#ff5f57"></div>
+          <div class="ld-trafdot" style="background:#febc2e"></div>
+          <div class="ld-trafdot" style="background:#28c840"></div>
+        </div>
+        <span class="ld-winlabel">portfolio.fig — Vishal Neswankar</span>
+        <div class="ld-tools" id="ld-tools">
+          <span class="ld-tool" data-tool="move">▶</span>
+          <span class="ld-tool" data-tool="frame">▢</span>
+          <span class="ld-tool" data-tool="rect">▭</span>
+          <span class="ld-tool" data-tool="ellipse">◯</span>
+          <span class="ld-tool" data-tool="text">T</span>
+        </div>
+      </div>
+      <div class="ld-workspace">
+        <div class="ld-layers">
+          <div class="ld-layers-title">Layers</div>
+          <div class="ld-layer-list" id="ld-layers"></div>
+        </div>
+        <div class="ld-canvas">
+          <svg id="ld-art" viewBox="0 0 360 230" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+          <div class="ld-figcursor" id="ld-figcursor"></div>
+        </div>
+      </div>
+      <div class="ld-footer">
+        <span class="ld-status" id="ld-status">Initializing...</span>
+        <div class="ld-progress-wrap">
+          <div class="ld-progress" id="ld-progress"></div>
+        </div>
+        <span class="ld-pct" id="ld-pct">0%</span>
+      </div>
+    </div>
+    <div class="ld-hint">Click anywhere to skip</div>
+  </div>
+
+  <div id="cursor"></div>
+  <div id="cursor-trail"></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- GSAP SCROLL PROGRESS BAR -->
+  <div id="gsap-progress-bar" style="
+  position:fixed;
+  top:0;
+  left:0;
+  height:3px;
+  width:0%;
+  background:linear-gradient(90deg,#ff4d00,#00d4ff,#b8ff3c);
+  z-index:10002;
+  pointer-events:none;
+  transition:width 0.05s linear;
+  box-shadow:0 0 8px rgba(0,212,255,0.6);
+"></div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">VN<span>.</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <!-- Apple-style hero zoom overlay -->
+    <div id="hero-zoom-wrap">
+      <div id="hero-zoom-inner">
+        <div class="hero-eyebrow">UI/UX Designer &amp; Frontend Developer · 12+ Years Experience</div>
+        <h1 class="hero-name">
+          <span>VISHAL</span><br>
+          <span class="outline">NESWAN</span><span class="accent">KAR</span>
+        </h1>
+        <p class="hero-role">Figma · Wireframing · Prototyping · User Flows · React.js · HTML5/CSS3 · Bootstrap 5 · Design-to-Code · AI-Assisted Design</p>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num">12+</div>
+            <div class="stat-label">Years</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">5</div>
+            <div class="stat-label">Companies</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">5</div>
+            <div class="stat-label">AI Tools</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">UI/UX Design</span>
+      <span class="marquee-item accent">///</span>
+      <span class="marquee-item">Figma</span>
+      <span class="marquee-item accent">///</span>
+      <span class="marquee-item">Wireframing</span>
+      <span class="marquee-item accent">///</span>
+      <span class="marquee-item">HTML5 · CSS3</span>
+      <span class="marquee-item accent">///</span>
+      <span class="marquee-item">Liferay DXP</span>
+      <span class="marquee-item accent">///</span>
+      <span class="marquee-item">Interaction Design</span>
+      <span class="marquee-item accent">///</span>
+      <span class="marquee-item">Bootstrap 5</span>
+      <span class="marquee-item accent">///</span>
+      <span class="marquee-item">SASS · REST APIs</span>
+      <span class="marquee-item accent">///</span>
+      <!-- duplicate -->
+      <span class="marquee-item">UI/UX Design</span>
+      <span class="marquee-item accent">///</span>
+      <span class="marquee-item">Figma</span>
+      <span class="marquee-item accent">///</span>
+      <span class="marquee-item">Wireframing</span>
+      <span class="marquee-item accent">///</span>
+      <span class="marquee-item">HTML5 · CSS3</span>
+      <span class="marquee-item accent">///</span>
+      <span class="marquee-item">Liferay DXP</span>
+      <span class="marquee-item accent">///</span>
+      <span class="marquee-item">Interaction Design</span>
+      <span class="marquee-item accent">///</span>
+      <span class="marquee-item">Bootstrap 5</span>
+      <span class="marquee-item accent">///</span>
+      <span class="marquee-item">React.js · HTML/CSS</span>
+      <span class="marquee-item accent">///</span>
+    </div>
+  </div>
+
+  <!-- ══ APPLE WORD SCRUB STATEMENT ══ -->
+  <section id="word-scrub-section">
+    <div id="word-scrub-sticky">
+      <p id="word-scrub-text"
+        data-text="I design and build digital experiences — from the first wireframe to the final pixel — crafting interfaces that are beautiful, intuitive, and always buildable.">
+      </p>
+    </div>
+  </section>
+
+  <!-- SCROLL FRAME SEQUENCE -->
+  <div id="scroll-seq-wrapper">
+    <div id="scroll-seq-sticky">
+      <canvas id="scroll-seq-canvas"></canvas>
+      <div id="scroll-seq-overlay">
+        <div class="seq-label" id="seq-label">Design &amp; Development</div>
+        <div class="seq-heading" id="seq-heading">
+          <span id="seq-line1">DESIGNED &amp;</span><br>
+          <span id="seq-line2" class="seq-outline">BUILT</span>
+        </div>
+        <div class="seq-sub" id="seq-sub">12+ years · Design to Code · Endless possibilities</div>
+      </div>
+      <div id="scroll-seq-progress">
+        <div id="scroll-seq-bar"></div>
+      </div>
+      <div class="seq-scroll-hint" id="seq-hint">
+        <span>Scroll to Explore</span>
+        <div class="seq-scroll-arrow"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="reveal">
+      <div class="section-label">About Me</div>
+      <h2 class="about-heading">
+        Designing <em>experiences</em>,<br>then building them
+      </h2>
+      <p class="about-text">
+        UI/UX Designer and Frontend Developer based in Mumbai with 12+ years delivering end-to-end design and development for enterprise web applications, banking portals, and digital products.
+      </p>
+      <p class="about-text">
+        Skilled in the full design lifecycle — from Figma wireframes and interactive prototypes to pixel-perfect React.js and HTML/CSS implementation. The rare professional who both designs and builds.
+      </p>
+      <div class="skills-grid">
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Photoshop</span>
+        <span class="skill-tag">Illustrator</span>
+        <span class="skill-tag">Wireframing</span>
+        <span class="skill-tag">Prototyping</span>
+        <span class="skill-tag">User Flows</span>
+        <span class="skill-tag">Interaction Design</span>
+        <span class="skill-tag">React.js</span>
+        <span class="skill-tag">HTML5 / CSS3</span>
+        <span class="skill-tag">Bootstrap 5</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">Design Systems</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CROP PARALLAX BAND -->
+  <div class="crop-scene" id="crop1">
+    <div class="crop-inner" id="crop1-inner">
+      <div class="crop-text-giant" id="crop1-text">DESIGN · BUILD · DELIVER</div>
+    </div>
+    <div class="crop-overlay"></div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="exp-header reveal">
+      <div>
+        <div class="section-label">Career Path</div>
+        <div class="section-heading">
+          Work<br>
+          <span class="outline">History</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="exp-item">
+        <div class="exp-company">Lionbridge Technology</div>
+        <div class="exp-role">Senior UI/UX Designer &amp; Frontend Developer</div>
+        <div class="exp-period">July 2020 — Present · Navi Mumbai</div>
+        <p class="exp-desc">
+          Led end-to-end UI/UX design and frontend development for a UK enterprise analytics platform (armalytics.com). Designed Figma wireframes and prototypes, implemented pixel-perfect React.js components, and presented design decisions to UK executive stakeholders. Improved page performance by 35% through design-led decisions. Migrated Bootstrap 3 → Bootstrap 5, modernising design language platform-wide. Used Claude AI, Copilot &amp; Cursor to accelerate design-to-code delivery by 30–40%.
+        </p>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-company">Tech Mahindra</div>
+        <div class="exp-role">UI/UX Designer &amp; Frontend Developer</div>
+        <div class="exp-period">Nov 2018 — June 2020 · SBI Project</div>
+        <p class="exp-desc">
+          Designed and developed UI for SBI's public banking portal (sbi.bank.in) serving millions of users — leading on both visual design and frontend implementation. Created web and mobile UI designs, wireframes, and implemented Liferay DXP 7.1 &amp; 7.2 portal themes for consistent brand experience.
+        </p>
+        <div class="exp-award">
+          🏆 Standing Ovation Award — Delivered complete UI single-handedly within timelines
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-company">Reliance Infrastructure</div>
+        <div class="exp-role">Senior Web Designer &amp; Frontend Developer</div>
+        <div class="exp-period">Sep 2015 — June 2018 · Harjai Computers</div>
+        <p class="exp-desc">
+          Designed and maintained multiple Reliance Group websites — owning visual design, branding, interaction design, and responsive HTML/CSS implementation across all digital properties.
+        </p>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-company">Affordable Web Solution</div>
+        <div class="exp-role">UI/UX Designer &amp; Frontend Developer</div>
+        <div class="exp-period">Apr 2014 — Aug 2015</div>
+        <p class="exp-desc">
+          Designed and delivered 15+ responsive websites — handling visual design, user flows, branding, and HTML/CSS/jQuery implementation. Designed and customised WordPress and OpenCart themes with bespoke UI layouts and client-specific branding.
+        </p>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-company">Ocean Technosys</div>
+        <div class="exp-role">Web Designer</div>
+        <div class="exp-period">Jan 2013 — Apr 2014</div>
+        <p class="exp-desc">
+          Developed responsive UI from PSD designs using HTML5, CSS3, and JavaScript.
+          Built Bootstrap-based layouts and UI components.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ APPLE PINNED FEATURE SHOWCASE ══ -->
+  <section id="feature-showcase">
+    <div id="feature-sticky">
+      <div id="feature-visual">
+        <div class="feature-bg-circle"></div>
+        <div id="feature-icon-wrap">
+          <div class="feature-icon" data-step="0">⚡</div>
+          <div class="feature-icon" data-step="1">🎯</div>
+          <div class="feature-icon" data-step="2">🤖</div>
+          <div class="feature-icon" data-step="3">🚀</div>
+        </div>
+        <div id="feature-ring"></div>
+      </div>
+      <div id="feature-content">
+        <div class="feature-step" data-step="0">
+          <div class="feature-label">Design Thinking</div>
+          <h3 class="feature-title">User-First<br><span>Design</span></h3>
+          <p class="feature-desc">Designed intuitive interfaces for complex enterprise data — translating stakeholder requirements into clean, usable Figma wireframes and prototypes before a single line of code is written.</p>
+          <div class="feature-tags"><span>Figma</span><span>Wireframing</span><span>User Flows</span></div>
+        </div>
+        <div class="feature-step" data-step="1">
+          <div class="feature-label">Pixel-Perfect</div>
+          <h3 class="feature-title">Design to<br><span>Code</span></h3>
+          <p class="feature-desc">12+ years of translating Figma and PSD designs into flawless, responsive production UIs — zero drift between design and live product. Every pixel is intentional, every interaction deliberate.</p>
+          <div class="feature-tags"><span>HTML5</span><span>CSS3</span><span>React.js</span><span>Bootstrap 5</span></div>
+        </div>
+        <div class="feature-step" data-step="2">
+          <div class="feature-label">Innovation</div>
+          <h3 class="feature-title">AI-Powered<br><span>Design &amp; Dev</span></h3>
+          <p class="feature-desc">Using Claude AI, Copilot, Gemini, and Cursor to accelerate design-to-code workflows — producing in hours what once took days. AI-assisted design research, content generation, and component building.</p>
+          <div class="feature-tags"><span>Claude AI</span><span>GitHub Copilot</span><span>Cursor AI</span></div>
+        </div>
+        <div class="feature-step" data-step="3">
+          <div class="feature-label">Enterprise</div>
+          <h3 class="feature-title">Enterprise<br><span>Proven</span></h3>
+          <p class="feature-desc">Delivered end-to-end UI/UX for SBI's banking portal, Reliance Group websites, and a UK enterprise analytics platform — designing and building solo. Standing Ovation Award winner.</p>
+          <div class="feature-tags"><span>Liferay DXP</span><span>REST APIs</span><span>Enterprise UI</span></div>
+        </div>
+      </div>
+    </div>
+    <div id="feature-progress">
+      <div id="feature-progress-bar"></div>
+    </div>
+  </section>
+
+  <!-- CROP PARALLAX 2 -->
+  <div class="crop-scene" id="crop2">
+    <div class="crop-inner" id="crop2-inner">
+      <div class="crop-text-giant" id="crop2-text">FIGMA · REACT · DESIGN TO CODE</div>
+    </div>
+    <div class="crop-overlay"></div>
+  </div>
+
+  <!-- PROJECTS LOTTIE (fixed overlay, shown only when section in view) -->
+  <div id="proj-lottie-fixed">
+    <div id="proj-lottie-container"></div>
+    <div id="proj-lottie-vignette"></div>
+  </div>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="projects-header reveal">
+      <div class="section-label">Key Projects</div>
+      <div class="section-heading">
+        Featured<br><span class="outline">Work</span>
+      </div>
+    </div>
+
+    <div class="project-parallax-scene scene-1" id="pscene1">
+      <div class="proj-bg-layer" id="pbg1"></div>
+      <div class="proj-num">01</div>
+      <div class="proj-card" id="pcard1">
+        <span class="proj-tag">Enterprise Banking</span>
+        <h3 class="proj-title">SBI Website Platform</h3>
+        <p class="proj-text">
+          Designed and developed the complete UI/UX for India's largest public sector bank — from wireframes and interaction design to pixel-perfect implementation. Delivered the entire design and frontend solo, earning the Standing Ovation Award.
+        </p>
+        <div class="proj-tech">
+          <span>Figma</span><span>Wireframing</span><span>Liferay DXP</span>
+          <span>React.js</span><span>HTML5</span><span>CSS3</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-parallax-scene scene-2" id="pscene2">
+      <div class="proj-bg-layer" id="pbg2"></div>
+      <div class="proj-num">02</div>
+      <div class="proj-card" id="pcard2">
+        <span class="proj-tag">Enterprise Web</span>
+        <h3 class="proj-title">Reliance Group Websites</h3>
+        <p class="proj-text">
+          Designed and built multiple enterprise websites for one of India's largest conglomerates — owning visual design, branding, interaction design, and responsive HTML/CSS implementation across all digital properties.
+        </p>
+        <div class="proj-tech">
+          <span>Figma</span><span>SASS</span><span>HTML5</span>
+          <span>CSS3</span><span>JavaScript</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-parallax-scene scene-3" id="pscene3">
+      <div class="proj-bg-layer" id="pbg3"></div>
+      <div class="proj-num">03</div>
+      <div class="proj-card" id="pcard3">
+        <span class="proj-tag">Localization · AI</span>
+        <h3 class="proj-title">Lionbridge UI Systems</h3>
+        <p class="proj-text">
+          Led end-to-end UI/UX design and development for a UK enterprise analytics platform — from Figma wireframes and design system to pixel-perfect React.js implementation. Used Claude AI, Copilot &amp; Cursor to accelerate design-to-code delivery by 30–40%.
+        </p>
+        <div class="proj-tech">
+          <span>Figma</span><span>React.js</span><span>Bootstrap 5</span>
+          <span>Claude AI</span><span>Copilot</span><span>Cursor AI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="reveal">
+      <div class="section-label">Design &amp; Technical Proficiency</div>
+      <div class="section-heading">
+        Skills &amp;<br><span class="outline">Expertise</span>
+      </div>
+    </div>
+    <div class="skills-bars" id="skills-bars">
+      <div class="skill-bar-item">
+        <div class="skill-bar-top"><span class="skill-bar-name">Figma / UI Design</span><span
+            class="skill-bar-pct">95</span></div>
+        <div class="skill-bar-track">
+          <div class="skill-bar-fill" data-pct="95"></div>
+        </div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-top"><span class="skill-bar-name">Wireframing &amp; Prototyping</span><span
+            class="skill-bar-pct">97</span></div>
+        <div class="skill-bar-track">
+          <div class="skill-bar-fill" data-pct="97"></div>
+        </div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-top"><span class="skill-bar-name">Bootstrap 5</span><span class="skill-bar-pct">92</span>
+        </div>
+        <div class="skill-bar-track">
+          <div class="skill-bar-fill" data-pct="92"></div>
+        </div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-top"><span class="skill-bar-name">Bootstrap 5 / Tailwind CSS</span><span
+            class="skill-bar-pct">93</span></div>
+        <div class="skill-bar-track">
+          <div class="skill-bar-fill" data-pct="93"></div>
+        </div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-top"><span class="skill-bar-name">React.js / JavaScript</span><span
+            class="skill-bar-pct">85</span></div>
+        <div class="skill-bar-track">
+          <div class="skill-bar-fill" data-pct="85"></div>
+        </div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-top"><span class="skill-bar-name">Interaction &amp; UX Design</span><span
+            class="skill-bar-pct">90</span></div>
+        <div class="skill-bar-track">
+          <div class="skill-bar-fill" data-pct="90"></div>
+        </div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-top"><span class="skill-bar-name">Design Systems &amp; Handoff</span><span
+            class="skill-bar-pct">93</span></div>
+        <div class="skill-bar-track">
+          <div class="skill-bar-fill" data-pct="93"></div>
+        </div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-top"><span class="skill-bar-name">AI-Assisted Design &amp; Dev</span><span
+            class="skill-bar-pct">96</span></div>
+        <div class="skill-bar-track">
+          <div class="skill-bar-fill" data-pct="96"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI TOOLS -->
+  <section id="ai-tools">
+    <div class="reveal">
+      <div class="section-label">AI-Powered Workflow</div>
+      <div class="section-heading">
+        AI <span class="outline">Tools</span>
+      </div>
+    </div>
+    <div class="ai-grid">
+      <div class="ai-card">
+        <span class="ai-icon">🤖</span>
+        <div class="ai-name">Claude AI</div>
+        <div class="ai-desc">Design research, content &amp; code review</div>
+      </div>
+      <div class="ai-card">
+        <span class="ai-icon">🐙</span>
+        <div class="ai-name">GitHub Copilot</div>
+        <div class="ai-desc">Inline AI code &amp; design completion</div>
+      </div>
+      <div class="ai-card">
+        <span class="ai-icon">✦</span>
+        <div class="ai-name">Gemini AI</div>
+        <div class="ai-desc">Multi-modal AI for research &amp; code</div>
+      </div>
+      <div class="ai-card">
+        <span class="ai-icon">◆</span>
+        <div class="ai-name">Claude AI</div>
+        <div class="ai-desc">Advanced reasoning &amp; code review</div>
+      </div>
+      <div class="ai-card">
+        <span class="ai-icon">⚡</span>
+        <div class="ai-name">Cursor AI</div>
+        <div class="ai-desc">AI-native IDE for full-stack flow</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO GALLERY -->
+  <section id="portfolio">
+    <div class="portfolio-header">
+      <div class="reveal">
+        <div class="section-label">Selected Works</div>
+        <div class="section-heading">
+          Port<span class="outline">folio</span>
+        </div>
+      </div>
+      <div class="portfolio-filter reveal">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="design">Design</button>
+        <button class="filter-btn" data-filter="enterprise">Enterprise</button>
+        <button class="filter-btn" data-filter="cms">CMS</button>
+        <button class="filter-btn" data-filter="html">Html</button>
+      </div>
+    </div>
+
+    <div class="portfolio-grid">
+
+      <a href="https://armalytics.com/Pulse/DailyPulse" target="_blank" rel="noopener" class="port-item" data-cat="design enterprise"
+         data-title="ARMalytics — Web Application"
+         data-desc="Analytics dashboard for ARMalytics — live pulse monitoring, historic analysis, multi-tenant admin and a dense, data-first UI built for power users."
+         data-stack="UI/UX · Web App · Dashboard"
+         data-link="https://armalytics.com/Pulse/DailyPulse"
+         data-link-label="Visit Live Site"
+         data-gallery="img/arm/1_Login_Page.jpg,img/arm/2_Container.jpg,img/arm/3_Container.jpg,img/arm/4_Container.jpg,img/arm/5_Container.jpg,img/arm/6_Container.jpg,img/arm/7_Container.jpg,img/arm/8_Container.jpg,img/arm/Sys Admin.jpg">
+        <span class="port-num">01</span>
+        <div class="port-img"><img src="img/arm/3_Container.jpg" alt="ARMalytics Web Application"></div>
+        <div class="port-overlay">
+          <div class="port-tag">UI/UX · Web Application</div>
+          <div class="port-title">ARMalytics Web App</div>
+          <div class="port-stack"><span>Dashboard</span><span>Analytics</span><span>Enterprise</span></div>
+        </div>
+        <div class="port-corner">↗</div>
+      </a>
+
+      <a href="#" class="port-item" data-cat="design"
+         data-title="ARMalytics — Mobile Application"
+         data-desc="Companion mobile app for ARMalytics. Live pulse dashboard, historic pulse analysis, upcoming spots and quick-access settings, designed for on-the-go monitoring."
+         data-stack="UI/UX · Mobile App · React Native"
+         data-link-label="App Coming Soon"
+         data-gallery="img/armmob/1_ARMalytics_Login.png,img/armmob/2_Historic_Pulse_Analysis.png,img/armmob/3_Live_Pulse_Dashboard.png,img/armmob/4_Live_Pulse_Dashboard.png,img/armmob/5_More_Tools_Settings.png,img/armmob/6_Upcoming_Spots.png">
+        <span class="port-num">02</span>
+        <div class="port-img"><img src="img/armmob/3_Live_Pulse_Dashboard.png" alt="ARMalytics Mobile App"></div>
+        <div class="port-overlay">
+          <div class="port-tag">UI/UX · Mobile App</div>
+          <div class="port-title">ARMalytics Mobile App</div>
+          <div class="port-stack"><span>React Native</span><span>Dashboard</span><span>Live Data</span></div>
+        </div>
+        <div class="port-corner">📱</div>
+      </a>
+
+      <a href="https://www.figma.com/community/file/1641387039871777761/hr-portal" target="_blank" rel="noopener" class="port-item" data-cat="design enterprise"
+         data-title="HR Portal — Figma Community"
+         data-desc="An HR portal UI kit published on the Figma Community — employee directory, leave management, performance reviews and an admin dashboard, designed as a reusable design system."
+         data-stack="UI/UX · Figma · Design System"
+         data-link="https://www.figma.com/community/file/1641387039871777761/hr-portal"
+         data-link-label="Open in Figma">
+        <span class="port-num">03</span>
+        <div class="port-img"><img src="img/hrPortal.jpg" alt="HR Portal — Figma Community"></div>
+        <div class="port-overlay">
+          <div class="port-tag">UI/UX · Figma Community</div>
+          <div class="port-title">HR Portal</div>
+          <div class="port-stack"><span>Figma</span><span>Design System</span><span>Enterprise</span></div>
+        </div>
+        <div class="port-corner">↗</div>
+      </a>
+
+      <a href="https://www.figma.com/community/file/1638832493726372344/creative-app-landing-page" target="_blank" rel="noopener" class="port-item" data-cat="design html"
+         data-title="Creative App Landing Page — Figma Community"
+         data-desc="A bold, conversion-focused landing page concept for a mobile app — hero showcase, feature grid, testimonials and a clean download CTA, published on the Figma Community."
+         data-stack="UI Design · Figma · Landing Page"
+         data-link="https://www.figma.com/community/file/1638832493726372344/creative-app-landing-page"
+         data-link-label="Open in Figma">
+        <span class="port-num">04</span>
+        <div class="port-img"><img src="img/appLanding.jpg" alt="Creative App Landing Page — Figma Community"></div>
+        <div class="port-overlay">
+          <div class="port-tag">UI Design · Figma Community</div>
+          <div class="port-title">Creative App Landing</div>
+          <div class="port-stack"><span>Figma</span><span>Landing Page</span><span>Marketing</span></div>
+        </div>
+        <div class="port-corner">↗</div>
+      </a>
+
+      <a href="#" class="port-item" data-cat="design"
+         data-title="Codesprint — Learn Code in 7 Days"
+         data-desc="Mobile-first UI design for a beginner-friendly coding bootcamp app. Focused on progressive disclosure, gamified streaks, and a clean lesson reader."
+         data-stack="UI Design · React Native · Figma">
+        <span class="port-num">05</span>
+        <div class="port-img"><img src="img/codesprint.jpg" alt="Codesprint App"></div>
+        <div class="port-overlay">
+          <div class="port-tag">UI Design · React Native</div>
+          <div class="port-title">Codesprint App</div>
+          <div class="port-stack"><span>Figma</span><span>React Native</span></div>
+        </div>
+        <div class="port-corner">↗</div>
+      </a>
+
+      <a href="https://adminprovn.netlify.app/" target="_blank" rel="noopener" class="port-item" data-cat="design"
+         data-title="React Admin Panel"
+         data-desc="Modular dashboard system with charts, tables, dark mode and reusable component library. Built with React + Sass."
+         data-stack="UI Design · React · Sass">
+        <span class="port-num">06</span>
+        <div class="port-img"><img src="img/mediapro.jpg" alt="React Admin Panel"></div>
+        <div class="port-overlay">
+          <div class="port-tag">UI Design · React</div>
+          <div class="port-title">React Admin Panel</div>
+          <div class="port-stack"><span>React</span><span>Sass</span><span>Charts</span></div>
+        </div>
+        <div class="port-corner">↗</div>
+      </a>
+
+      <a href="https://nexgentemplate.netlify.app/" target="_blank" rel="noopener" class="port-item" data-cat="html"
+         data-title="Nexgen Template"
+         data-desc="Modern marketing template with bold typography, scroll-driven sections and pixel-clean responsive layout."
+         data-stack="UI Design · HTML5 · CSS3">
+        <span class="port-num">07</span>
+        <div class="port-img"><img src="img/nexgen.jpg" alt="Nexgen Template"></div>
+        <div class="port-overlay">
+          <div class="port-tag">UI Design · HTML5</div>
+          <div class="port-title">Nexgen Template</div>
+          <div class="port-stack"><span>HTML5</span><span>CSS3</span><span>JS</span></div>
+        </div>
+        <div class="port-corner">↗</div>
+      </a>
+
+      <a href="https://novatemplate.netlify.app/" target="_blank" rel="noopener" class="port-item" data-cat="html"
+         data-title="Nova Template"
+         data-desc="Conversion-focused landing template built on Bootstrap 5 with smooth section transitions and CMS-ready blocks."
+         data-stack="UI Design · Bootstrap 5 · SCSS">
+        <span class="port-num">08</span>
+        <div class="port-img"><img src="img/nova.jpg" alt="Nova Template"></div>
+        <div class="port-overlay">
+          <div class="port-tag">UI Design · Bootstrap</div>
+          <div class="port-title">Nova Template</div>
+          <div class="port-stack"><span>Bootstrap 5</span><span>SCSS</span></div>
+        </div>
+        <div class="port-corner">↗</div>
+      </a>
+
+      <a href="#" class="port-item" data-cat="design"
+         data-title="FinCalc — Personal Finance App"
+         data-desc="A native finance calculator with goal tracking, SIP / EMI breakdowns and an accessible motion language."
+         data-stack="UI/UX · React Native · Figma">
+        <span class="port-num">09</span>
+        <div class="port-img"><img src="img/fincalc.jpg" alt="FinCalc App"></div>
+        <div class="port-overlay">
+          <div class="port-tag">React Native</div>
+          <div class="port-title">FinCalc App</div>
+          <div class="port-stack"><span>React Native</span><span>Figma</span></div>
+        </div>
+        <div class="port-corner">📱</div>
+      </a>
+
+      <a href="#" class="port-item" data-cat="design"
+         data-title="Vellum Studio"
+         data-desc="AI-assisted writing studio for short-form creators. Designed multi-pane editor, prompt library, and an on-device AI flow."
+         data-stack="UI/UX · React Native · AI">
+        <span class="port-num">10</span>
+        <div class="port-img"><img src="img/vellumStudio.jpg" alt="Vellum Studio"></div>
+        <div class="port-overlay">
+          <div class="port-tag">React Native · AI</div>
+          <div class="port-title">Vellum Studio</div>
+          <div class="port-stack"><span>React Native</span><span>AI</span></div>
+        </div>
+        <div class="port-corner">📱</div>
+      </a>
+
+      <a href="https://www.onlinesbi.sbi/" target="_blank" rel="noopener" class="port-item" data-cat="cms enterprise"
+         data-title="SBI Platform"
+         data-desc="Enterprise banking portal with a strict design system, accessibility audits and Liferay CMS-driven content blocks."
+         data-stack="UI/UX · Liferay CMS · Accessibility">
+        <span class="port-num">11</span>
+        <div class="port-img"><img src="img/sbi.jpg" alt="SBI Platform"></div>
+        <div class="port-overlay">
+          <div class="port-tag">UI/UX · Liferay CMS</div>
+          <div class="port-title">SBI Platform</div>
+          <div class="port-stack"><span>Liferay</span><span>Enterprise</span></div>
+        </div>
+        <div class="port-corner">↗</div>
+      </a>
+
+      <a href="https://www.reliancegroupindia.com/" target="_blank" rel="noopener" class="port-item" data-cat="cms enterprise"
+         data-title="Reliance Group"
+         data-desc="Corporate website refresh — IA restructure, design tokens, and Liferay templates for a 100+ page portal."
+         data-stack="UI/UX · Liferay CMS · Design System">
+        <span class="port-num">12</span>
+        <div class="port-img"><img src="img/rel.jpg" alt="Reliance Group"></div>
+        <div class="port-overlay">
+          <div class="port-tag">UI/UX · Liferay CMS</div>
+          <div class="port-title">Reliance Group</div>
+          <div class="port-stack"><span>Liferay</span><span>Enterprise</span></div>
+        </div>
+        <div class="port-corner">↗</div>
+      </a>
+
+      <a href="https://www.bsesdelhi.com/web/brpl/home" target="_blank" rel="noopener" class="port-item" data-cat="cms enterprise"
+         data-title="BSES Delhi"
+         data-desc="Utility provider portal with bill pay, outage map and self-service flows on top of Liferay."
+         data-stack="UI/UX · Liferay CMS · Self-service">
+        <span class="port-num">13</span>
+        <div class="port-img"><img src="img/bse.jpg" alt="BSES Delhi"></div>
+        <div class="port-overlay">
+          <div class="port-tag">UI/UX · Liferay CMS</div>
+          <div class="port-title">BSES Delhi</div>
+          <div class="port-stack"><span>Liferay</span><span>Enterprise</span></div>
+        </div>
+        <div class="port-corner">↗</div>
+      </a>
+
+      <a href="https://www.roopsangam.in/" target="_blank" rel="noopener" class="port-item" data-cat="cms"
+         data-title="Roopsangam"
+         data-desc="E-commerce experience for an ethnic-wear brand. OpenCart theme, product storytelling and checkout polish."
+         data-stack="UI/UX · OpenCart · E-commerce">
+        <span class="port-num">14</span>
+        <div class="port-img"><img src="img/roop.jpg" alt="Roopsangam"></div>
+        <div class="port-overlay">
+          <div class="port-tag">UI/UX · OpenCart</div>
+          <div class="port-title">Roopsangam</div>
+          <div class="port-stack"><span>OpenCart</span><span>E-com</span></div>
+        </div>
+        <div class="port-corner">↗</div>
+      </a>
+
+      <a href="http://www.villavanilla.in/" target="_blank" rel="noopener" class="port-item" data-cat="cms"
+         data-title="Villa Vanilla"
+         data-desc="Boutique villa rental site — booking flow, gallery and a calm editorial visual language."
+         data-stack="UI/UX · PHP · Booking">
+        <span class="port-num">15</span>
+        <div class="port-img"><img src="img/villavanilla.jpg" alt="Villa Vanilla"></div>
+        <div class="port-overlay">
+          <div class="port-tag">UI/UX · PHP</div>
+          <div class="port-title">Villa Vanilla</div>
+          <div class="port-stack"><span>PHP</span><span>Booking</span></div>
+        </div>
+        <div class="port-corner">↗</div>
+      </a>
+
+      <a href="http://nona.anonagroup.com/" target="_blank" rel="noopener" class="port-item" data-cat="cms"
+         data-title="Anona Group"
+         data-desc="Corporate microsite for a multi-brand group. Built around a flexible component library."
+         data-stack="UI/UX · PHP · Corporate">
+        <span class="port-num">16</span>
+        <div class="port-img"><img src="img/anonagroup.jpg" alt="Anona Group"></div>
+        <div class="port-overlay">
+          <div class="port-tag">UI/UX · PHP</div>
+          <div class="port-title">Anona Group</div>
+          <div class="port-stack"><span>PHP</span><span>Corporate</span></div>
+        </div>
+        <div class="port-corner">↗</div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ══ APPLE HORIZONTAL SCROLL STRIP 
+  <section id="hscroll-section">
+    <div id="hscroll-sticky">
+      <div id="hscroll-label">Selected Works</div>
+      <div id="hscroll-track">
+        <a href="#portfolio" target="_blank" rel="noopener" class="hscroll-card"
+          data-color="#ff4d00">
+          <div class="hscroll-card-img"><img src="img/codesprint.jpg" alt="Admin Panel"></div>
+          <div class="hscroll-card-num">01</div>
+          <div class="hscroll-card-body">
+            <div class="hscroll-card-tag">UI Design · React Native</div>
+            <div class="hscroll-card-title">Codesprint Learn Code In 7 Days Android App</div>
+            <div class="hscroll-card-arrow">↗</div>
+          </div>
+        </a>
+        <a href="https://adminprovn.netlify.app/" target="_blank" rel="noopener" class="hscroll-card"
+          data-color="#ff4d00">
+          <div class="hscroll-card-img"><img src="img/mediapro.jpg" alt="Admin Panel"></div>
+          <div class="hscroll-card-num">02</div>
+          <div class="hscroll-card-body">
+            <div class="hscroll-card-tag">UI Design · React</div>
+            <div class="hscroll-card-title">React Admin Panel</div>
+            <div class="hscroll-card-arrow">↗</div>
+          </div>
+        </a>
+        <a href="https://nexgentemplate.netlify.app/" target="_blank" rel="noopener" class="hscroll-card"
+          data-color="#00d4ff">
+          <div class="hscroll-card-img"><img src="img/nexgen.jpg" alt="Nexgen"></div>
+          <div class="hscroll-card-num">03</div>
+          <div class="hscroll-card-body">
+            <div class="hscroll-card-tag">UI Design · HTML5</div>
+            <div class="hscroll-card-title">Nexgen Template</div>
+            <div class="hscroll-card-arrow">↗</div>
+          </div>
+        </a>
+        <a href="https://novatemplate.netlify.app/" target="_blank" rel="noopener" class="hscroll-card"
+          data-color="#b8ff3c">
+          <div class="hscroll-card-img"><img src="img/nova.jpg" alt="Nova"></div>
+          <div class="hscroll-card-num">03</div>
+          <div class="hscroll-card-body">
+            <div class="hscroll-card-tag">UI Design · Bootstrap</div>
+            <div class="hscroll-card-title">Nova Template</div>
+            <div class="hscroll-card-arrow">↗</div>
+          </div>
+        </a>
+        <a href="#portfolio" class="hscroll-card" data-color="#ff4d00">
+          <div class="hscroll-card-img"><img src="img/fincalc.jpg" alt="FinCalc"></div>
+          <div class="hscroll-card-num">04</div>
+          <div class="hscroll-card-body">
+            <div class="hscroll-card-tag">React Native</div>
+            <div class="hscroll-card-title">FinCalc App</div>
+            <div class="hscroll-card-arrow hscroll-card-arrow--app">📱</div>
+          </div>
+        </a>
+        <a href="#portfolio" class="hscroll-card" data-color="#00d4ff">
+          <div class="hscroll-card-img"><img src="img/vellumStudio.jpg" alt="Vellum"></div>
+          <div class="hscroll-card-num">05</div>
+          <div class="hscroll-card-body">
+            <div class="hscroll-card-tag">React Native · AI</div>
+            <div class="hscroll-card-title">Vellum Studio</div>
+            <div class="hscroll-card-arrow hscroll-card-arrow--app">📱</div>
+          </div>
+        </a>
+        <a href="https://www.onlinesbi.sbi/" target="_blank" rel="noopener" class="hscroll-card" data-color="#b8ff3c">
+          <div class="hscroll-card-img"><img src="img/sbi.jpg" alt="SBI"></div>
+          <div class="hscroll-card-num">06</div>
+          <div class="hscroll-card-body">
+            <div class="hscroll-card-tag">UI/UX · Liferay CMS</div>
+            <div class="hscroll-card-title">SBI Platform</div>
+            <div class="hscroll-card-arrow">↗</div>
+          </div>
+        </a>
+        <a href="https://www.reliancegroupindia.com/" target="_blank" rel="noopener" class="hscroll-card" data-color="#b8ff3c">
+          <div class="hscroll-card-img"><img src="img/rel.jpg" alt="SBI"></div>
+          <div class="hscroll-card-num">07</div>
+          <div class="hscroll-card-body">
+            <div class="hscroll-card-tag">UI/UX · Liferay CMS</div>
+            <div class="hscroll-card-title">Reliance Group</div>
+            <div class="hscroll-card-arrow">↗</div>
+          </div>
+        </a>
+        <a href="https://www.bsesdelhi.com/web/brpl/home" target="_blank" rel="noopener" class="hscroll-card" data-color="#b8ff3c">
+          <div class="hscroll-card-img"><img src="img/bse.jpg" alt="SBI"></div>
+          <div class="hscroll-card-num">08</div>
+          <div class="hscroll-card-body">
+            <div class="hscroll-card-tag">UI/UX · Liferay CMS</div>
+            <div class="hscroll-card-title">Bses Delhi</div>
+            <div class="hscroll-card-arrow">↗</div>
+          </div>
+        </a>
+        <a href="https://www.roopsangam.in/" target="_blank" rel="noopener" class="hscroll-card" data-color="#b8ff3c">
+          <div class="hscroll-card-img"><img src="img/roop.jpg" alt="SBI"></div>
+          <div class="hscroll-card-num">09</div>
+          <div class="hscroll-card-body">
+            <div class="hscroll-card-tag">UI/UX · OpenCart</div>
+            <div class="hscroll-card-title">Roopsangam</div>
+            <div class="hscroll-card-arrow">↗</div>
+          </div>
+        </a>
+        <a href="http://www.villavanilla.in/" target="_blank" rel="noopener" class="hscroll-card" data-color="#b8ff3c">
+          <div class="hscroll-card-img"><img src="img/villavanilla.jpg" alt="SBI"></div>
+          <div class="hscroll-card-num">10</div>
+          <div class="hscroll-card-body">
+            <div class="hscroll-card-tag">UI/UX · PHP</div>
+            <div class="hscroll-card-title">Villa Vanilla</div>
+            <div class="hscroll-card-arrow">↗</div>
+          </div>
+        </a>
+         <a href="http://nona.anonagroup.com/" target="_blank" rel="noopener" class="hscroll-card" data-color="#b8ff3c">
+          <div class="hscroll-card-img"><img src="img/anonagroup.jpg" alt="SBI"></div>
+          <div class="hscroll-card-num">11</div>
+          <div class="hscroll-card-body">
+            <div class="hscroll-card-tag">UI/UX · PHP</div>
+            <div class="hscroll-card-title">Anonagroup</div>
+            <div class="hscroll-card-arrow">↗</div>
+          </div>
+        </a>
+      </div>
+      <div id="hscroll-pagination">
+        <div class="hscroll-dot active"></div>
+        <div class="hscroll-dot"></div>
+        <div class="hscroll-dot"></div>
+        <div class="hscroll-dot"></div>
+        <div class="hscroll-dot"></div>
+        <div class="hscroll-dot"></div>
+        <div class="hscroll-dot"></div>
+        <div class="hscroll-dot"></div>
+        <div class="hscroll-dot"></div>
+        <div class="hscroll-dot"></div>
+        <div class="hscroll-dot"></div>
+      </div>
+    </div>
+  </section>══ -->
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox">
+    <div class="lb-inner">
+      <div class="lb-img-wrap" id="lb-img">
+        <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Previous">‹</button>
+        <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Next">›</button>
+        <div class="lb-counter" id="lb-counter"></div>
+      </div>
+      <div class="lb-meta">
+        <div class="lb-text">
+          <div class="lb-title" id="lb-title"></div>
+          <div class="lb-desc" id="lb-desc"></div>
+          <div class="proj-tech" id="lb-stack" style="margin-top:18px"></div>
+        </div>
+        <div class="lb-actions" id="lb-actions">
+          <a class="lb-btn lb-btn-visit" id="lb-visit-btn" target="_blank" rel="noopener">
+            <span>↗</span> Visit Live Site
+          </a>
+          <button class="lb-btn lb-btn-gallery" id="lb-gallery-btn" type="button">
+            <span>🖼</span> View Screens
+          </button>
+        </div>
+        <button class="lb-close" id="lb-close">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ APPLE STATS COUNTER SECTION ══ -->
+  <section id="stats-section">
+    <div id="stats-sticky">
+      <div class="stats-label">By the numbers</div>
+      <div class="stats-row">
+        <div class="apl-stat">
+          <div class="apl-stat-num" data-target="12">0</div>
+          <div class="apl-stat-plus">+</div>
+          <div class="apl-stat-label">Years of Experience</div>
+        </div>
+        <div class="apl-stat">
+          <div class="apl-stat-num" data-target="5">0</div>
+          <div class="apl-stat-plus"></div>
+          <div class="apl-stat-label">Enterprise Companies</div>
+        </div>
+        <div class="apl-stat">
+          <div class="apl-stat-num" data-target="50">0</div>
+          <div class="apl-stat-plus">+</div>
+          <div class="apl-stat-label">UI/UX Projects Delivered</div>
+        </div>
+        <div class="apl-stat">
+          <div class="apl-stat-num" data-target="1">0</div>
+          <div class="apl-stat-plus"></div>
+          <div class="apl-stat-label">Standing Ovation Award</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="contact-heading reveal">
+      Let's<br><span style="color:var(--accent)">Design</span><br>Together
+    </h2>
+    <p class="contact-sub reveal">
+      Available for UI/UX Designer, Frontend Designer, and Design Technologist roles.
+      Based in Mumbai — open to Hybrid or Remote. Immediately available.
+    </p>
+    <div class="contact-links reveal">
+      <a href="https://vishalneswankar.netlify.app/" target="_blank" class="contact-link secondary">
+        View Portfolio
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-copy">© 2026 Vishal Neswankar · UI/UX Designer &amp; Frontend Developer</div>
+    <div class="footer-built">Built with Three.js · GSAP · Parallax </div>
+  </footer>
+
+  <script src="js/sun-anim.js"></script>
+  <script src="js/common.js?v=2026042004"></script>
+  <script src="js/scroll-animations.js?v=2026042015"></script>
+  <script src="js/apple-scroll.js?v=2026042016"></script>
+</body>
+
+</html>

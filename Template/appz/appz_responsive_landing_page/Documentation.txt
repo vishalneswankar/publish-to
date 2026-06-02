@@ -1,0 +1,39 @@
+Documentation :
+
+
+Images Size :
+
+
+1> Slider mobile images Width 250px X Height 511px
+
+2> Screenshots images Width 800px X Height 470px
+
+3> Reviews images Width 200px X Height 200px
+
+4> Our Team Width 150px X Height 150px
+
+
+
+Google map :
+
+To set your map location follow below steps
+
+1> Goto Appz Folder and open gmap.js from js folder
+
+2> find ( new google.maps.LatLng ) text from js file
+
+3> Now Open Google Maps website - https://www.google.com/maps/
+
+4> Search your place and Right-click on your place 
+
+5> Select ( What's here? ) text
+
+6> then Under the search box, an info card with coordinates will appear 
+
+7> Copy that numbers and replace with (38.897893, -77.036487)
+
+ Eg. 38.897709, -77.036519 Number for The White House 
+
+
+If you have any problem Related my template drop comment on creative website
+
